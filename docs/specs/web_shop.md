@@ -1,6 +1,6 @@
 # Web shop (`addons/website_sale` on `addons/website`)
 
-Shop changes go in our own addon, `addons/take_ownership`, which is not on `main` (`README.md`); a shop override there needs `website_sale` in its manifest `depends` (`addons/website_sale/__manifest__.py`). Leave Odoo's modules unchanged. Comparison and wishlist code is inside `website_sale` itself (`addons/website_sale/controllers/comparison.py`, `addons/website_sale/controllers/wishlist.py`).
+Shop changes go in our own addon, `addons/take_ownership`, whose manifest depends on `website_sale` (`addons/take_ownership/__manifest__.py`). It adds the grade and battery health to the product page; see [Take Ownership](take_ownership.md). Leave Odoo's modules unchanged. Comparison and wishlist code is inside `website_sale` itself (`addons/website_sale/controllers/comparison.py`, `addons/website_sale/controllers/wishlist.py`).
 
 ## Key files
 
