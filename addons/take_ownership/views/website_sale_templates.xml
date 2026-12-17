@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="product_title" inherit_id="website_sale.product_title">
+        <xpath expr="//h1[@t-field='product.name']" position="after">
+            <div t-if="product.condition_grade or product.battery_health" class="o_take_ownership_condition mb-3">
+                <div t-if="product.condition_grade">
+                    Grade: <span t-field="product.condition_grade"/>
+                </div>
+                <div t-if="product.battery_health">
+                    Battery health: <span t-out="product.battery_health"/>%
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

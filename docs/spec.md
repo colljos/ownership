@@ -1,9 +1,10 @@
 # How Odoo is built
 
-A map of Odoo 20.0 (`odoo/release.py`) for coding agents. Setup and commands are in [AGENTS.md](../AGENTS.md).
+A map of Odoo 20.0 (`odoo/release.py`), with the Take Ownership addon, for coding agents. Setup and commands are in [AGENTS.md](../AGENTS.md).
 
 ## Area files
 
+- [Take Ownership](specs/take_ownership.md): the shop's addon, with condition grades, battery health, the back office brand and sample devices (`addons/take_ownership/__manifest__.py`).
 - [Products](specs/products.md): templates, variants, pricelists and product views (`addons/product/__manifest__.py`).
 - [Sales](specs/sales.md): quotes and orders (`addons/sale/__manifest__.py`).
 - [Invoicing](specs/invoicing.md): invoices, payments and taxes (`addons/account/__manifest__.py`).

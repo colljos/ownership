@@ -1,6 +1,6 @@
 # Web client and theming
 
-The back office lives in `addons/web/`. Change it from our own addon (planned as `addons/take_ownership`), never in place; brand values are in `.claude/skills/brand/SKILL.md`.
+The back office lives in `addons/web/`. Change it from our own addon (`addons/take_ownership`), never in place; brand values are in `.claude/skills/brand/SKILL.md`.
 
 ## Versions and facts that differ from older Odoo
 
@@ -72,20 +72,27 @@ Nearly everything is `!default`, so **the first definition wins**: our file must
 
 ## Overriding the theme (back office only)
 
-In our manifest; derived from the loader rules in `odoo/addons/base/models/ir_asset.py`, not yet compiled, so verify in the browser:
+Our addon brands the back office this way; what it sets is in [Take Ownership](take_ownership.md). The pattern for its manifest (`addons/take_ownership/__manifest__.py`):
 
 ```python
 _vars = ('before', 'web/static/src/scss/primary_variables.scss',
          'take_ownership/static/src/scss/primary_variables.scss')
 'assets': {
-    'web.assets_backend': [_vars, 'take_ownership/static/src/**/*',
-                           ('remove', 'take_ownership/static/src/**/*.dark.scss')],
+    'web.assets_backend': [_vars,
+                           'take_ownership/static/src/scss/fonts.scss',
+                           'take_ownership/static/src/scss/backend.scss',
+                           'take_ownership/static/src/views/**/*'],
     'web.assets_backend_lazy': [_vars],
-    'web.assets_web_dark': ['take_ownership/static/src/**/*.dark.scss'],
 }
 ```
 
-Our variables file, loaded before Odoo's (names from `addons/web/static/src/scss/primary_variables.scss`, `addons/web/static/src/webclient/navbar/navbar.variables.scss` and `addons/web/static/src/scss/secondary_variables.scss`):
+`_vars` is shorthand here: a manifest is read as one literal, so write the tuple out in both bundles (`odoo/modules/module.py`).
+
+- `remove` drops every occurrence of a path, including one added by `before`, so do not glob the variables file and then remove it (`odoo/addons/base/models/ir_asset.py`).
+- Do not glob `static/src/**/*` when it holds fonts. A `.woff2` caught by a bundle is a binary asset, `url()` references to it are rewritten to a bundle URL, and all binaries of one bundle get the same URL (`odoo/addons/base/models/assetsbundle.py`).
+- A stylesheet that fails to compile fails no ordinary test, so check the compiled bundle in one (`addons/take_ownership/tests/test_assets.py`).
+
+The main settings in our variables file, loaded before Odoo's (names from `addons/web/static/src/scss/primary_variables.scss`, `addons/web/static/src/webclient/navbar/navbar.variables.scss` and `addons/web/static/src/scss/secondary_variables.scss`):
 
 ```scss
 $o-brand-primary: #06D6A0;
@@ -97,8 +104,7 @@ $o-webclient-background-color: #F0F4F5;
 ```
 
 - The file cannot use Odoo variables such as `$o-white`, which are not defined yet at that point; Odoo's `o-` SCSS functions are (`addons/web/__manifest__.py`).
-- Until a `*.dark.scss` file exists, the dark globs log a "did not resolve to anything" warning (`odoo/addons/base/models/ir_asset.py`).
-- Do not drop the `remove` line when using a glob, or dark files leak into light mode (`addons/web/__manifest__.py`).
+- A `*.dark.scss` file added later must be removed from the light bundle, or it leaks into light mode (`addons/web/__manifest__.py`).
 - To theme website, portal and reports too, put the `before` in `web._assets_primary_variables` instead: that sub-bundle is included by frontend and report bundles (`addons/web/__manifest__.py`). The website has its own palette on top (`addons/website/__manifest__.py`).
 - The browser `theme-color` meta and PWA manifest colors are hard-coded and ignore SCSS (`addons/web/views/webclient_templates.xml`, `addons/web/controllers/webmanifest.py`).
 

@@ -1,0 +1,63 @@
+// Take Ownership brand. Loaded before Odoo's variables, so these values win
+// over their `!default` ones. Odoo variables are not defined yet here.
+
+$o-to-sea-green: #06D6A0;
+$o-to-marigold: #FFC145;
+$o-to-coral: #F78C6B;
+$o-to-cerulean: #118AB2;
+$o-to-raspberry: #EF476F;
+$o-to-midnight: #073B4C;
+
+$o-brand-odoo: $o-to-midnight;
+$o-brand-primary: $o-to-sea-green;
+$o-navbar-background: $o-to-midnight;
+
+$o-info: $o-to-cerulean;
+$o-warning: $o-to-marigold;
+$o-danger: $o-to-raspberry;
+
+// Sea Green and Marigold are too bright for small text: darken them.
+$o-main-text-color: $o-to-midnight;
+$o-main-headings-color: darken($o-to-sea-green, 29%);
+$o-main-link-color: darken($o-to-sea-green, 26%);
+$o-theme-text-colors: (
+    "success": darken($o-to-sea-green, 26%),
+    "info": darken($o-to-cerulean, 10%),
+    "warning": darken($o-to-marigold, 40%),
+    "danger": darken($o-to-raspberry, 15%),
+);
+
+$o-webclient-background-color: #F0F4F5;
+
+// Midnight text on Sea Green buttons. The map merge is shallow, so every
+// state of the entry is given.
+$o-btns-bs-override: (
+    "primary": (
+        background: $o-to-sea-green,
+        border: $o-to-sea-green,
+        color: $o-to-midnight,
+
+        hover-background: darken($o-to-sea-green, 6%),
+        hover-border: darken($o-to-sea-green, 6%),
+        hover-color: $o-to-midnight,
+
+        active-background: mix($o-to-sea-green, white, 20%),
+        active-border: $o-to-sea-green,
+        active-color: $o-to-midnight,
+
+        disabled-background: $o-to-sea-green,
+        disabled-border: $o-to-sea-green,
+        disabled-color: $o-to-midnight,
+    ),
+);
+
+$o-font-family-sans-serif: o-add-unicode-support-font((
+    "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"
+));
+$o-headings-font-family: $o-font-family-sans-serif;
+$o-font-family-monospace: o-add-unicode-support-font((
+    "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace
+));

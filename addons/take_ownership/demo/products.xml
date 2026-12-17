@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="product_template_macbook_air_m1" model="product.template">
+        <field name="name">MacBook Air (M1)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_laptops"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_laptops')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="battery_health">92</field>
+        <field name="list_price">649</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/macbook-air-m1.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_thinkpad_t14" model="product.template">
+        <field name="name">Lenovo ThinkPad T14</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_laptops"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_laptops')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="battery_health">84</field>
+        <field name="list_price">429</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/thinkpad-t14.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_dell_xps_13" model="product.template">
+        <field name="name">Dell XPS 13 (9350)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_laptops"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_laptops')])]"/>
+        <field name="condition_grade">c</field>
+        <field name="battery_health">71</field>
+        <field name="list_price">299</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/dell-xps-13.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_iphone_13_pro" model="product.template">
+        <field name="name">iPhone 13 Pro</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_phones"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_phones')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="battery_health">89</field>
+        <field name="list_price">479</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/iphone-13-pro.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_pixel_6" model="product.template">
+        <field name="name">Google Pixel 6</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_phones"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_phones')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="battery_health">86</field>
+        <field name="list_price">219</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/pixel-6.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_fairphone_4" model="product.template">
+        <field name="name">Fairphone 4</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_phones"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_phones')])]"/>
+        <field name="condition_grade">parts</field>
+        <field name="battery_health">58</field>
+        <field name="list_price">79</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/fairphone-4.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_ipad_9" model="product.template">
+        <field name="name">iPad 10.2-inch (9th generation)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_tablets"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_tablets')])]"/>
+        <field name="condition_grade">b</field>
+        <field name="battery_health">88</field>
+        <field name="list_price">229</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/ipad-9th-generation.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_galaxy_tab_s8_ultra" model="product.template">
+        <field name="name">Samsung Galaxy Tab S8 Ultra</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_tablets"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_tablets')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="battery_health">94</field>
+        <field name="list_price">549</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/galaxy-tab-s8-ultra.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_usb_c_charger_20w" model="product.template">
+        <field name="name">Baseus 20 W USB-C charger</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_accessories"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_accessories')])]"/>
+        <field name="condition_grade">a</field>
+        <field name="list_price">12</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/usb-c-charger-20w.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+    <record id="product_template_airpods_pro" model="product.template">
+        <field name="name">AirPods Pro (2nd generation)</field>
+        <field name="type">consu</field>
+        <field name="categ_id" ref="product_category_accessories"/>
+        <field name="public_categ_ids" eval="[Command.set([ref('product_public_category_accessories')])]"/>
+        <field name="condition_grade">c</field>
+        <field name="battery_health">76</field>
+        <field name="list_price">119</field>
+        <field name="image_1920" type="bytes" file="take_ownership/static/img/airpods-pro.jpg"/>
+        <field name="is_published" eval="True"/>
+    </record>
+
+</odoo>

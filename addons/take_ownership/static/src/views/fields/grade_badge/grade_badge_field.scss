@@ -1,0 +1,22 @@
+// Specific enough to win over the badge rules of the list and form views.
+.o_field_to_grade_badge .badge {
+    &.o_take_ownership_grade_a {
+        background-color: $o-to-sea-green;
+        color: $o-to-midnight;
+    }
+
+    &.o_take_ownership_grade_b {
+        background-color: $o-to-marigold;
+        color: $o-to-midnight;
+    }
+
+    &.o_take_ownership_grade_c {
+        background-color: $o-to-coral;
+        color: $o-to-midnight;
+    }
+
+    &.o_take_ownership_grade_parts {
+        background-color: $o-to-cerulean;
+        color: white;
+    }
+}

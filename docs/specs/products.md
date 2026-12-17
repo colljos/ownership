@@ -64,6 +64,8 @@ The base module is `addons/product/__manifest__.py` (depends `base`, `mail`, `uo
 
 ## Adding a field from our addon
 
+Our addon already adds `condition_grade` and `battery_health` to the template; see [Take Ownership](take_ownership.md) (`addons/take_ownership/models/product_template.py`).
+
 Put it on `product.template` unless it really differs per variant. In `addons/take_ownership`, depend on `website_sale` if the shop shows the field (`addons/website_sale/__manifest__.py`).
 
 ```python
