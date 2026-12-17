@@ -78,11 +78,19 @@ Our addon brands the back office this way; what it sets is in [Take Ownership](t
 _vars = ('before', 'web/static/src/scss/primary_variables.scss',
          'take_ownership/static/src/scss/primary_variables.scss')
 'assets': {
-    'web.assets_backend': [_vars, 'take_ownership/static/src/**/*',
-                           ('remove', 'take_ownership/static/src/scss/primary_variables.scss')],
+    'web.assets_backend': [_vars,
+                           'take_ownership/static/src/scss/fonts.scss',
+                           'take_ownership/static/src/scss/backend.scss',
+                           'take_ownership/static/src/views/**/*'],
     'web.assets_backend_lazy': [_vars],
 }
 ```
+
+`_vars` is shorthand here: a manifest is read as one literal, so write the tuple out in both bundles (`odoo/modules/module.py`).
+
+- `remove` drops every occurrence of a path, including one added by `before`, so do not glob the variables file and then remove it (`odoo/addons/base/models/ir_asset.py`).
+- Do not glob `static/src/**/*` when it holds fonts. A `.woff2` caught by a bundle is a binary asset, `url()` references to it are rewritten to a bundle URL, and all binaries of one bundle get the same URL (`odoo/addons/base/models/assetsbundle.py`).
+- A stylesheet that fails to compile fails no ordinary test, so check the compiled bundle in one (`addons/take_ownership/tests/test_assets.py`).
 
 The main settings in our variables file, loaded before Odoo's (names from `addons/web/static/src/scss/primary_variables.scss`, `addons/web/static/src/webclient/navbar/navbar.variables.scss` and `addons/web/static/src/scss/secondary_variables.scss`):
 

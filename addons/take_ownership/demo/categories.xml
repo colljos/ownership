@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <record id="product_category_laptops" model="product.category">
+        <field name="name">Laptops</field>
+    </record>
+    <record id="product_public_category_laptops" model="product.public.category">
+        <field name="name">Laptops</field>
+    </record>
+
+    <record id="product_category_phones" model="product.category">
+        <field name="name">Phones</field>
+    </record>
+    <record id="product_public_category_phones" model="product.public.category">
+        <field name="name">Phones</field>
+    </record>
+
+    <record id="product_category_tablets" model="product.category">
+        <field name="name">Tablets</field>
+    </record>
+    <record id="product_public_category_tablets" model="product.public.category">
+        <field name="name">Tablets</field>
+    </record>
+
+    <record id="product_category_accessories" model="product.category">
+        <field name="name">Accessories</field>
+    </record>
+    <record id="product_public_category_accessories" model="product.public.category">
+        <field name="name">Accessories</field>
+    </record>
+
+</odoo>

@@ -58,7 +58,8 @@ The assets load into `web.assets_backend` and `web.assets_backend_lazy` only, so
 
 - A variables file loaded before Odoo's sets a Midnight navbar, Sea Green primary with Midnight button text, darkened link and heading colors, page background `#F0F4F5`, and Cerulean, Marigold and Raspberry for information, warning and danger (`addons/take_ownership/static/src/scss/primary_variables.scss`).
 - Panels are rounded with no outline, and there are no one-edge borders or gradients (`.claude/skills/brand/SKILL.md`).
-- Instrument Sans, Instrument Serif and JetBrains Mono ship as font files with `@font-face`; numbers and identifiers use JetBrains Mono (`addons/take_ownership/static/src/fonts`).
+- Instrument Sans, Instrument Serif and JetBrains Mono ship as font files (Latin and Latin Extended) with `@font-face`; numbers and identifiers use JetBrains Mono (`addons/take_ownership/static/src/fonts`).
+- The font files stay out of the asset bundles, so the manifest lists the SCSS files and widget folder instead of globbing `static/src` (`addons/take_ownership/__manifest__.py`).
 - There is no dark mode, because Community never turns it on (`addons/web/models/ir_http.py`).
 
 ## Sample data
@@ -70,11 +71,13 @@ The sample data is listed under `demo` in the manifest, so it loads only in a da
 - The demo products of `product`, `sale`, `delivery` and `website_sale` are archived by external id, which unpublishes them (`addons/take_ownership/demo`, `addons/website/models/mixins.py`).
 - Archiving writes `active` on the templates. `action_archive` on variants would refuse the items of the demo combos (`addons/product/models/product_product.py`).
 - Products behind delivery methods stay active: Standard delivery, The Poste and Local Delivery (`addons/delivery/data/delivery_data.xml`, `addons/delivery/data/delivery_demo.xml`).
+- `website_sale`'s Donation product is ordinary data used by a shop snippet, not a demo product, so it stays active and unpublished (`addons/website_sale/data/donation_data.xml`).
 - Demo products of modules installed later are not archived (`addons/take_ownership/demo`).
 
 ## Tests
 
 Run them as in the [Test section of AGENTS.md](../../AGENTS.md#test).
 
-- They cover the fields and constraint, form requirements, inheriting views, the shop page and the archived demo products (`addons/take_ownership/tests`).
+- They cover the fields and constraint, form requirements, inheriting views, the shop page, the sample data, the archived demo products and the compiled back office stylesheet (`addons/take_ownership/tests`).
+- The grade badge's Hoot test is run by a Python test (`addons/take_ownership/tests/test_js.py`, `addons/take_ownership/static/tests/grade_badge.test.js`).
 - Tests that need sample records need a scratch database created with `--with-demo` (`odoo/tools/config.py`).
